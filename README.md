@@ -114,7 +114,13 @@ string json = JsonSerializer.Serialize(parameters, options);
 IParameter[] read = JsonSerializer.Deserialize<IParameter[]>(json, options)!;
 ```
 
-A parameter is written with the value it has when it is written: a relative one, such as `CurrentDateParameter`, reads back as a fixed date.
+A parameter is written with the value it has when it is written, as text and without evaluating it. A relative parameter, such as `CurrentDateParameter` or `DateOffsetParameter`, holds date math (`now`, `now-10d`) as its value, so it is written, and reads back, as that same date math, not as a fixed date:
+
+```json
+{ "type": { "name": "date", "nullable": false }, "value": "now-10d" }
+```
+
+The projection evaluates the date math again at the instant each query runs, so a stored or sent `now-10d` always means ten days before the day it is used.
 
 ### Native AOT
 
