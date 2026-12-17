@@ -68,7 +68,7 @@ A typed null has the empty string as its value:
 }
 ```
 
-The default encoder of `System.Text.Json` writes the quotes inside `value` as `"`; that is the same JSON string.
+The example above is written with `\"`. The default encoder of `System.Text.Json` writes each quote inside `value` as `\u0022` instead (`"value":"[\u0022paid\u0022,\u0022shipped\u0022]"`); that is the same JSON string, and reads back as `["paid","shipped"]`. An encoder that does not escape quotes in this way, such as `JavaScriptEncoder.UnsafeRelaxedJsonEscaping`, writes `\"`.
 
 ### Reading
 
