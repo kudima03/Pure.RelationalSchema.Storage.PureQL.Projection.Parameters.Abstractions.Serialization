@@ -77,6 +77,7 @@ The example above is written with `\"`. The default encoder of `System.Text.Json
 - The `value` of a list parameter may be left out: it is informational, so it is then built from the items' values, as the list parameters of `Pure.RelationalSchema.Storage.PureQL.Projection.Parameters` build it (`["paid","shipped"]`, and `[]` for an empty list).
 - Properties may come in any order. Unknown properties are skipped; when a property repeats, the last one wins.
 - Names and values are read and written as they are, without parsing or validation: checking a type name or a value's cell text, and turning a parameter into a PureQL literal, belong to the implementations.
+- Compare what is read by its names and values, such as `a.Value.TextValue == b.Value.TextValue`: `Equals` on two read parameters or parameter types throws `NotSupportedException`, as it does on the `Pure.Primitives` values they hold.
 
 ## Usage
 
