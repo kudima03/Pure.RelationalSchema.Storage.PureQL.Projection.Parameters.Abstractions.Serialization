@@ -93,8 +93,8 @@ internal sealed class ParameterConverter : JsonConverter<IParameter>
             }
         }
 
-        IParameterType parameterType =
-            type ?? throw Utf8JsonReaderExtensions.MissingProperty("type", Element);
+        IParameterType parameterType = type
+            ?? throw Utf8JsonReaderExtensions.MissingProperty("type", Element);
 
         return items is null
             ? new ParameterJsonModel(
